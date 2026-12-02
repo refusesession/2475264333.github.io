@@ -1,0 +1,31 @@
+services:
+  personality-test:
+    build: .
+    image: personality-test:latest
+    container_name: personality-test
+    restart: unless-stopped        # 服务器重启后自动拉起
+    ports:
+      - "18000:8000"               # 宿主机18000 -> 容器8000；左边若被占用可改成其他(如 20000)，右边别动
+    environment:
+      PORT: "8000"
+      TZ: Asia/Shanghai            # 让 created_at 记录的是北京时间
+      DB_PATH: /data/results.db    # 数据库固定写到挂载目录 => 容器删除数据仍在
+    volumes:
+      - ./data:/data               # 成绩数据库落在宿主机 ./data 目录，容器删除数据仍在
+      - ./config.json:/app/config.json:ro   # 邮箱配置只读挂载（没有这个文件也能启动，只是不发邮件）
+
+# ---------------------------------------------------------------
+# 部署步骤（在服务器上，本目录内执行）：
+#   1. 把 config.example.json 复制一份： cp config.example.json config.json
+#      （本zip已带 config.json，只需填 auth_code 授权码）
+#   2. 编辑 config.json，填 QQ邮箱 + SMTP授权码（16位）
+#   3. 先查 18000 端口是否被占： ss -tlnp | grep 18000   （无输出=空闲可用）
+#      被占则改本文件 ports 左边的 18000 为其他端口
+#   4. docker compose up -d --build
+#   5. 浏览器打开 http://服务器IP:18000 试试
+# 常用命令：
+#   看日志     docker compose logs -f
+#   重启       docker compose restart
+#   更新代码后 docker compose up -d --build
+#   备份数据   直接拷贝 ./data/results.db 即可
+# ---------------------------------------------------------------

@@ -1,0 +1,13 @@
+# 不打进镜像的东西：密钥文件、数据库、本地杂项
+config.json
+data/
+results.db
+__pycache__/
+*.pyc
+.workbuddy/
+*.genie
+Dockerfile
+docker-compose.yml
+.dockerignore
+交付说明.md
+README.md

@@ -1,0 +1,11 @@
+{
+  "smtp_host": "smtp.qq.com",
+  "smtp_port": 465,
+  "use_ssl": true,
+  "sender": "",
+  "auth_code": "",
+  "sender_name": "招聘测试系统",
+  "receiver": "",
+  "receiver_name": "HR",
+  "min_ratio_line": 3.8
+}

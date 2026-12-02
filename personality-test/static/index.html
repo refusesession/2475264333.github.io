@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>人岗匹配性格测试</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+         background:#f0f2f5; color:#2c3e50; min-height:100vh; }
+  .wrap { max-width:640px; margin:0 auto; padding:20px 16px 60px; }
+  .card { background:#fff; border-radius:14px; padding:24px 20px;
+          box-shadow:0 2px 10px rgba(0,0,0,.06); }
+
+  /* ---- 登录页 ---- */
+  .logo { text-align:center; margin-bottom:6px; font-size:40px; }
+  h1 { font-size:20px; text-align:center; margin-bottom:8px; }
+  .sub { text-align:center; color:#7f8c8d; font-size:13px; line-height:1.7; margin-bottom:22px; }
+  label { display:block; font-size:13px; color:#5a6b7b; margin:14px 0 6px; }
+  input { width:100%; padding:12px 14px; font-size:16px; border:1.5px solid #d5dde5;
+          border-radius:10px; outline:none; transition:border .2s; background:#fafbfc; }
+  input:focus { border-color:#4a7dff; background:#fff; }
+  .btn { width:100%; margin-top:22px; padding:14px; font-size:16px; font-weight:600;
+         color:#fff; background:#4a7dff; border:none; border-radius:10px; cursor:pointer; }
+  .btn:active { opacity:.85; }
+  .btn:disabled { background:#b8c6e8; cursor:not-allowed; }
+  .sel-job { width:100%; padding:12px 14px; font-size:16px; border:1.5px solid #d5dde5;
+             border-radius:10px; background:#fafbfc; outline:none; }
+  .sel-job:focus { border-color:#4a7dff; }
+  .notice { background:#fff8e6; border:1px solid #f2ddb0; border-radius:10px;
+            padding:12px 14px; font-size:13px; color:#8a6d3b; line-height:1.8; margin-top:18px; }
+
+  /* ---- 答题页 ---- */
+  .topbar { position:sticky; top:0; z-index:10; background:#f0f2f5; padding:10px 0 12px; }
+  .progress-info { display:flex; justify-content:space-between; font-size:13px;
+                   color:#5a6b7b; margin-bottom:6px; }
+  .bar { height:8px; background:#dfe6ee; border-radius:99px; overflow:hidden; }
+  .bar-inner { height:100%; width:0; background:linear-gradient(90deg,#4a7dff,#6ec1ff);
+               border-radius:99px; transition:width .25s; }
+  .qcard { margin-top:14px; }
+  .qno { font-size:12px; color:#9aa7b5; margin-bottom:8px; }
+  .qtext { font-size:17px; font-weight:600; line-height:1.6; margin-bottom:18px; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .opt { padding:14px 8px; text-align:center; font-size:14px; background:#f5f7fa;
+         border:2px solid transparent; border-radius:10px; cursor:pointer; transition:all .15s; }
+  .opt:active { transform:scale(.97); }
+  .opt.sel { background:#e8f0ff; border-color:#4a7dff; color:#2b5fd9; font-weight:600; }
+  .opt b { display:block; font-size:17px; margin-bottom:2px; }
+  .nav { display:flex; gap:12px; margin-top:18px; }
+  .nav .btn { margin-top:0; }
+  .btn-ghost { background:#e9eef5 !important; color:#5a6b7b !important; }
+
+  /* ---- 完成页 ---- */
+  .done { text-align:center; padding:40px 20px; }
+  .done .ico { font-size:56px; }
+  .done h2 { margin:14px 0 10px; }
+  .done p { color:#7f8c8d; font-size:14px; line-height:1.8; }
+
+  .toast { position:fixed; left:50%; bottom:60px; transform:translateX(-50%);
+           background:rgba(20,30,45,.9); color:#fff; padding:10px 20px; border-radius:8px;
+           font-size:14px; opacity:0; transition:opacity .3s; pointer-events:none; z-index:99; }
+  .toast.show { opacity:1; }
+
+  /* ---- 左上角品牌标识 ---- */
+  .brand { position:fixed; top:14px; left:16px; z-index:98; display:flex;
+           align-items:center; gap:6px; font-size:14px; font-weight:700;
+           color:#3a4a5c; letter-spacing:1px; user-select:none; }
+  .brand .dot { width:8px; height:8px; border-radius:50%;
+                background:linear-gradient(135deg,#4a7dff,#6ec1ff); }
+</style>
+</head>
+<body>
+<div class="brand"><span class="dot"></span>迅洲科技</div>
+<div class="wrap">
+
+  <!-- ① 登录 -->
+  <div id="page-login" class="card">
+    <div class="logo">🧭</div>
+    <h1>人岗匹配性格测试</h1>
+    <p class="sub">共 50 题，约需 8–12 分钟<br>没有对错好坏之分，请按真实感受作答</p>
+    <label>您的姓名</label>
+    <input id="in-name" maxlength="20" placeholder="请输入真实姓名">
+    <label>您的邮箱</label>
+    <input id="in-email" type="email" placeholder="用于记录与联系，请认真填写">
+    <button id="btn-start" class="btn" onclick="startTest()">开始测试</button>
+    <div class="notice">
+      📌 <b>作答提示</b><br>
+      · 题目顺序每次进入都会随机打乱，请凭第一感觉作答<br>
+      · 全部作答完毕才能提交，提交后不可修改<br>
+      · 本测试结果仅用于岗位匹配参考，请放心真实作答
+    </div>
+  </div>
+
+  <!-- ② 答题 -->
+  <div id="page-quiz" style="display:none">
+    <div class="topbar">
+      <div class="progress-info">
+        <span id="p-text">1 / 50</span><span id="p-pct">2%</span>
+      </div>
+      <div class="bar"><div id="p-bar" class="bar-inner"></div></div>
+    </div>
+    <div class="card qcard">
+      <div class="qno" id="q-no"></div>
+      <div class="qtext" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="nav">
+        <button class="btn btn-ghost" style="flex:1" onclick="prevQ()">上一题</button>
+        <button class="btn" style="flex:2" id="btn-next" onclick="nextQ()">下一题</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 完成 -->
+  <div id="page-done" class="card done" style="display:none">
+    <div class="ico">✅</div>
+    <h2>提交成功</h2>
+    <p id="done-msg">感谢您的作答！<br>结果已记录，我们将尽快与您联系。</p>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const OPTS = [
+  {v:1, t:"非常不符合"}, {v:2, t:"比较不符合"}, {v:3, t:"不确定"},
+  {v:4, t:"比较符合"},   {v:5, t:"非常符合"}
+];
+let token="", questions=[], answers={}, idx=0, submitting=false, qt={};
+
+function toast(m){ const t=document.getElementById("toast");
+  t.textContent=m; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),1800); }
+
+// 启动时拉取题量
+(async function init(){
+  try{
+    const r = await fetch("/api/meta"); const d = await r.json();
+    document.querySelector(".sub").innerHTML =
+      `共 ${d.total} 题，约需 20–25 分钟<br>没有对错好坏之分，请按真实感受作答`;
+  }catch(e){}
+})();
+
+async function startTest(){
+  const name=document.getElementById("in-name").value.trim();
+  const email=document.getElementById("in-email").value.trim();
+  if(!name){ toast("请填写姓名"); return; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast("邮箱格式不正确"); return; }
+  // 重新取题 => 每次进入都是新的随机题序
+  const r=await fetch("/api/questions"); const d=await r.json();
+  token=d.token; questions=d.questions; answers={}; qt={}; idx=0;
+  window._cand={name,email};
+  document.getElementById("page-login").style.display="none";
+  document.getElementById("page-quiz").style.display="block";
+  renderQ();
+}
+
+function renderQ(){
+  const q=questions[idx];
+  window._qStart = Date.now();               // 记录本题开始时刻（计时防乱答）
+  document.getElementById("q-no").textContent=`第 ${idx+1} 题 / 共 ${questions.length} 题`;
+  document.getElementById("q-text").textContent=q.text;
+  const box=document.getElementById("q-opts"); box.innerHTML="";
+  OPTS.forEach(o=>{
+    const div=document.createElement("div");
+    div.className="opt"+(answers[q.qid]===o.v?" sel":"");
+    div.innerHTML=`<b>${o.v}</b>${o.t}`;
+    div.onclick=()=>{ answers[q.qid]=o.v;
+      qt[q.qid]=((Date.now()-window._qStart)/1000).toFixed(2);  // 本题耗时秒
+      renderQ();
+      // 点选后自动跳下一题（最后一题停留），像刷题一样顺滑
+      if(idx<questions.length-1) setTimeout(nextQ,180);
+    };
+    box.appendChild(div);
+  });
+  const done=Object.keys(answers).length;
+  const pct=Math.round(done/questions.length*100);
+  document.getElementById("p-text").textContent=`${idx+1} / ${questions.length}`;
+  document.getElementById("p-pct").textContent=`已完成 ${done} 题 · ${pct}%`;
+  document.getElementById("p-bar").style.width=Math.max(pct,2)+"%";
+  document.getElementById("btn-next").textContent =
+    idx===questions.length-1 ? (done===questions.length?"提交答案":"还有未答题目") : "下一题";
+}
+
+function prevQ(){ if(idx>0){ idx--; renderQ(); } }
+function nextQ(){
+  const q=questions[idx];
+  if(!answers[q.qid]){ toast("请先选择一个选项"); return; }
+  if(idx<questions.length-1){ idx++; renderQ(); }
+  else if(Object.keys(answers).length===questions.length) doSubmit();
+  else { // 回到第一道未答的题
+    const first=questions.find(x=>!answers[x.qid]);
+    idx=questions.indexOf(first); renderQ(); toast("还有未答题目，已为您跳转");
+  }
+}
+
+async function doSubmit(){
+  if(submitting) return; submitting=true;
+  const btn=document.getElementById("btn-next");
+  btn.disabled=true; btn.textContent="正在提交…";
+  try{
+    const r=await fetch("/api/submit",{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({token, name:window._cand.name,
+        email:window._cand.email, answers, qtimes:qt})
+    });
+    const d=await r.json();
+    if(r.ok && d.ok){
+      document.getElementById("page-quiz").style.display="none";
+      document.getElementById("page-done").style.display="block";
+      if(d.mail_error) toast("已提交，邮件通知稍后补发");
+    }else{ toast(d.detail||"提交失败，请重试"); submitting=false;
+      btn.disabled=false; btn.textContent="提交答案"; }
+  }catch(e){ toast("网络异常，请重试"); submitting=false;
+    btn.disabled=false; btn.textContent="提交答案"; }
+}
+</script>
+</body>
+</html>
