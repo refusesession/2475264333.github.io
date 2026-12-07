@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import { LangProvider, useLang } from './lang'
 import { ThemeProvider, useTheme } from './theme'
 import { Reveal } from './Reveal'
+import { ContactModal } from './ContactModal'
 import logo from '/assets/logo.png'
 
 // 懒加载 3D 场景：three.js 体积不小，让它和首屏文字并行加载，不互相阻塞
@@ -60,6 +61,8 @@ function Header() {
 
 function Hero() {
   const { t } = useLang()
+  const [open, setOpen] = useState(false)
+  const ctaRef = useRef<HTMLButtonElement>(null)
   return (
     <section className="hero" id="top">
       <Suspense fallback={null}>
@@ -75,7 +78,9 @@ function Hero() {
           <p className="hero-lead">{t.hero.lead}</p>
           <p className="hero-body">{t.hero.body}</p>
           <div className="hero-actions">
-            <a className="btn solid" href="mailto:info@acceljoy.com">{t.hero.ctaPrimary}</a>
+            <button className="btn solid" type="button" ref={ctaRef} onClick={() => setOpen(true)}>
+              {t.hero.ctaPrimary}
+            </button>
             <a className="btn ghost" href="#business">{t.hero.ctaSecondary}</a>
           </div>
         </div>
@@ -85,6 +90,7 @@ function Hero() {
           </Suspense>
         </div>
       </div>
+      <ContactModal open={open} onClose={() => setOpen(false)} returnFocusTo={ctaRef} />
     </section>
   )
 }
@@ -218,15 +224,23 @@ function Vision() {
 
 function Contact() {
   const { t } = useLang()
+  const [open, setOpen] = useState(false)
+  const mailBtn = useRef<HTMLButtonElement>(null)
   return (
     <section className="contact" id="contact">
       <div className="contact-inner">
         <p className="eyebrow">{t.contact.eyebrow}</p>
         <h2>{t.contact.title}</h2>
-        <a className="contact-mail" href="mailto:info@acceljoy.com">
+        <button
+          className="contact-mail"
+          type="button"
+          ref={mailBtn}
+          onClick={() => setOpen(true)}
+        >
           info@acceljoy.com<span aria-hidden="true"> ↗</span>
-        </a>
+        </button>
       </div>
+      <ContactModal open={open} onClose={() => setOpen(false)} returnFocusTo={mailBtn} />
     </section>
   )
 }

@@ -45,7 +45,29 @@ export interface Dictionary {
   }
   manufacturing: { eyebrow: string; title: string; body: string; items: ListItem[] }
   vision: { eyebrow: string; title: string; body: string }
-  contact: { eyebrow: string; title: string }
+  contact: {
+    eyebrow: string
+    title: string
+    modal: {
+      brand: string
+      title: string
+      desc: string
+      mailLabel: string
+      name: string
+      namePh: string
+      email: string
+      emailPh: string
+      phone: string
+      phonePh: string
+      msg: string
+      msgPh: string
+      send: string
+      sending: string
+      sent: string
+      failed: string
+      close: string
+    }
+  }
   solar: {
     hint: string
     go: string
@@ -162,6 +184,25 @@ export const translations: Record<Lang, Dictionary> = {
     contact: {
       eyebrow: '联系我们',
       title: '合作、采购、渠道、投资——期待与您共启下一程。',
+      modal: {
+        brand: '迅洲科技 · ACCELJOY',
+        title: '联系我们',
+        desc: '想了解迅洲科技如何为你的工厂或产品注入智能？留下联系方式，我们会尽快回复。',
+        mailLabel: '公司邮箱',
+        name: '姓名',
+        namePh: '请输入姓名',
+        email: '邮箱',
+        emailPh: '请输入邮箱',
+        phone: '手机号（选填）',
+        phonePh: '请输入手机号',
+        msg: '信息',
+        msgPh: '请简单说说你的业务场景或想了解的问题',
+        send: '发送信息',
+        sending: '发送中…',
+        sent: '已发送，我们会尽快回复你。',
+        failed: '发送失败，请直接邮件联系 info@acceljoy.com',
+        close: '关闭',
+      },
     },
     solar: {
       hint: '悬停探索 · 点击启程',
@@ -283,6 +324,25 @@ export const translations: Record<Lang, Dictionary> = {
     contact: {
       eyebrow: 'Contact',
       title: 'Partnerships, procurement, distribution, investment — the next chapter begins with you.',
+      modal: {
+        brand: 'ACCELJOY TECH',
+        title: 'Contact us',
+        desc: 'Curious how AccelJoy brings intelligence to your factory or product? Leave a message and we will get back to you shortly.',
+        mailLabel: 'Company email',
+        name: 'Name',
+        namePh: 'Enter your name',
+        email: 'Email',
+        emailPh: 'Enter your email',
+        phone: 'Phone (optional)',
+        phonePh: 'Enter your phone number',
+        msg: 'Message',
+        msgPh: 'Briefly describe your business scenario or question',
+        send: 'Send message',
+        sending: 'Sending…',
+        sent: 'Sent. We will get back to you soon.',
+        failed: 'Failed to send. Please email info@acceljoy.com directly.',
+        close: 'Close',
+      },
     },
     solar: {
       hint: 'Hover to explore · Click to embark',

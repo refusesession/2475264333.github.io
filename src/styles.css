@@ -899,10 +899,15 @@ h2 {
   display: block;
   width: fit-content;
   margin: 40px auto 0;
+  padding: 0;
+  border: 0;
   font-family: var(--serif);
   font-size: clamp(26px, 5vw, 58px);
   font-weight: 500;
   letter-spacing: 0.01em;
+  color: inherit;
+  background: none;
+  cursor: pointer;
   position: relative;
   transition: color 0.3s ease;
 }
@@ -993,6 +998,360 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   .motto:hover .motto-text i {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   联系我们弹窗（ContactModal）
+   布局参考：左品牌面板 + 右表单；配色沿用站点釉青 / 星空终端绿
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(11, 15, 23, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: overlay-in 0.25s ease both;
+}
+
+.contact-modal {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  width: min(1020px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.35),
+    0 0 0 1px var(--line);
+  animation: modal-in 0.35s var(--ease) both;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 左侧品牌面板 ---------- */
+.cm-brand {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4vw, 44px);
+  color: var(--white);
+  background: linear-gradient(160deg, #17a894 0%, #149a89 55%, #0f8576 100%);
+}
+
+[data-theme='night'] .cm-brand {
+  background: linear-gradient(160deg, #0f3d26 0%, #0b2a1c 55%, #081f16 100%);
+  box-shadow: inset -1px 0 0 rgba(0, 230, 118, 0.18);
+}
+
+.cm-brand-mark {
+  margin-bottom: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.cm-brand h2 {
+  font-family: var(--serif);
+  font-size: clamp(30px, 3.4vw, 42px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.cm-desc {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.75;
+  opacity: 0.92;
+}
+
+.cm-mail-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s var(--ease);
+}
+
+.cm-mail-card:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+.cm-mail-card span {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.cm-mail-card strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ---------- 右侧表单 ---------- */
+.cm-form-wrap {
+  position: relative;
+  padding: clamp(28px, 4vw, 44px);
+  padding-top: clamp(36px, 4.5vw, 52px);
+}
+
+.cm-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink-soft);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.cm-close:hover {
+  color: var(--ink);
+  background: var(--paper-deep);
+}
+
+.cm-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cm-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cm-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cm-field input,
+.cm-field textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--paper-deep);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.3s ease;
+}
+
+.cm-field textarea {
+  min-height: 150px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.cm-field input::placeholder,
+.cm-field textarea::placeholder {
+  color: var(--ink-faint);
+}
+
+.cm-field input:focus,
+.cm-field textarea:focus {
+  outline: none;
+  border-color: var(--glaze);
+  background: var(--paper);
+  box-shadow: 0 0 0 3px var(--glaze-soft);
+}
+
+.cm-send {
+  align-self: flex-start;
+  min-height: 46px;
+  padding: 12px 30px;
+  border: 0;
+  border-radius: 99px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--glaze);
+  box-shadow: 0 8px 22px rgba(20, 154, 137, 0.28);
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease),
+    background-color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+[data-theme='night'] .cm-send {
+  color: #0b0f17;
+  box-shadow: 0 8px 22px rgba(0, 230, 118, 0.25);
+}
+
+.cm-send:hover {
+  transform: translateY(-2px);
+  background: #0f8576;
+}
+
+[data-theme='night'] .cm-send:hover {
+  background: #00c565;
+}
+
+.cm-send:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.cm-error {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #b42318;
+  background: rgba(255, 90, 70, 0.1);
+}
+
+[data-theme='night'] .cm-error {
+  color: #ff8a80;
+}
+
+.cm-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 320px;
+  text-align: center;
+  color: var(--ink);
+  animation: modal-in 0.4s var(--ease) both;
+}
+
+.cm-success-icon {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 30px;
+  color: var(--white);
+  background: var(--glaze);
+  box-shadow: 0 10px 30px rgba(20, 154, 137, 0.3);
+}
+
+[data-theme='night'] .cm-success-icon {
+  color: #0b0f17;
+}
+
+.cm-success p {
+  max-width: 360px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.cm-success .cm-send {
+  align-self: center;
+}
+
+/* 蜜罐字段：不能 display:none（机器人会检测），移到视口外即可 */
+.cm-gotcha {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 760px) {
+  .contact-modal {
+    grid-template-columns: 1fr;
+  }
+
+  .cm-brand {
+    padding: 28px 24px 26px;
+  }
+
+  .cm-brand h2 {
+    font-size: 28px;
+  }
+
+  .cm-desc {
+    font-size: 14px;
+  }
+
+  .cm-mail-card {
+    margin-top: 20px;
+  }
+
+  .cm-row {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-overlay {
+    padding: 14px;
+    align-items: flex-end;
+  }
+
+  .contact-modal {
+    max-height: calc(100vh - 28px);
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .contact-modal,
+  .cm-success {
     animation: none;
   }
 }

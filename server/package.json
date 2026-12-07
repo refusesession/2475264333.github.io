@@ -1,0 +1,20 @@
+{
+  "name": "acceljoy-mailer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AccelJoy 官网联系表单邮件服务：接收 /api/contact 提交，通过 QQ 邮箱 SMTP 转发到收件箱",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "start:noenv": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.22.3",
+    "nodemailer": "^6.10.1"
+  },
+  "license": "UNLICENSED"
+}
