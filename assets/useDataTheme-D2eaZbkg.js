@@ -1,4 +1,4 @@
-import{r as Ua}from"./index-DdlZwu6Y.js";/**
+import{r as Ua}from"./index-Ccc9Tq8_.js";/**
  * @license
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
